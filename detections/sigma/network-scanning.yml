@@ -1,0 +1,21 @@
+title: Network Service Scanning - Sysmon
+id: 8c83b1dd-98aa-4e53-9c1b-9bba5f5d0005
+status: test
+description: Provides a hunting rule for Sysmon network connection events used to investigate network scanning.
+author: Enterprise SOC Monitoring Lab
+date: 2026-08-15
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 3
+    condition: selection
+falsepositives:
+    - Normal application network traffic
+    - Software updates
+    - Administrative activity
+level: low
+tags:
+    - attack.discovery
+    - attack.t1046

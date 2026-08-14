@@ -1,0 +1,7 @@
+index=windows
+(EventCode=1 OR EventCode=4104)
+(powershell.exe OR pwsh.exe)
+| search command_line="*-enc *"
+    OR command_line="*-encodedcommand *"
+    OR ScriptBlockText="*EncodedCommand*"
+| table _time host user Image CommandLine ScriptBlockText

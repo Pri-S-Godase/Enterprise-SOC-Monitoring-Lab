@@ -1,0 +1,44 @@
+# Secrets
+.env
+*.key
+*.pem
+*.p12
+*.pfx
+credentials.yml
+secrets.yml
+
+# Elasticsearch / Kibana local state
+elasticsearch/
+kibana/
+data/
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Large/raw evidence
+*.pcap
+*.evtx
+*.etl
+*.zip
+*.7z
+*.iso
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Real credentials
+rockyou.txt
+lab-passwords.txt

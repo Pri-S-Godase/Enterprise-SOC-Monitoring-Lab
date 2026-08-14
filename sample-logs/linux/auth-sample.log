@@ -1,0 +1,6 @@
+# SYNTHETIC SAMPLE — NOT REAL TELEMETRY
+
+Aug 15 10:02:01 ubuntu-lab sshd[1001]: Failed password for labuser from 10.0.2.5 port 40001 ssh2
+Aug 15 10:02:04 ubuntu-lab sshd[1002]: Failed password for labuser from 10.0.2.5 port 40002 ssh2
+Aug 15 10:02:08 ubuntu-lab sshd[1003]: Failed password for labuser from 10.0.2.5 port 40003 ssh2
+Aug 15 10:02:12 ubuntu-lab sshd[1004]: Accepted password for labuser from 10.0.2.5 port 40004 ssh2

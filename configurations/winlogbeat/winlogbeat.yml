@@ -1,0 +1,38 @@
+# Enterprise SOC Lab - Winlogbeat
+# Windows endpoint: 10.0.2.6
+# ELK server: 10.0.0.4
+
+winlogbeat.event_logs:
+  - name: Security
+    ignore_older: 72h
+
+  - name: System
+    ignore_older: 72h
+
+  - name: Application
+    ignore_older: 72h
+
+  - name: Microsoft-Windows-Sysmon/Operational
+    ignore_older: 72h
+
+  - name: Microsoft-Windows-PowerShell/Operational
+    ignore_older: 72h
+
+  - name: Windows PowerShell
+    ignore_older: 72h
+
+processors:
+  - add_host_metadata: ~
+
+  - add_fields:
+      target: lab
+      fields:
+        environment: soc-lab
+        host_role: windows-endpoint
+        host_ip: 10.0.2.6
+
+output.logstash:
+  hosts: ["10.0.0.4:5044"]
+
+# Keep credentials out of GitHub.
+# If your Logstash input uses TLS/authentication, configure secrets locally.

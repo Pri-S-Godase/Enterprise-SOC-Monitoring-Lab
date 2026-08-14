@@ -1,0 +1,7 @@
+index=windows (EventCode=4625 OR EventCode=4624)
+| stats count(eval(EventCode=4625)) as failed_logons
+        count(eval(EventCode=4624)) as successful_logons
+        values(user) as users
+        by src_ip dest_ip
+| where failed_logons >= 5
+| sort - failed_logons

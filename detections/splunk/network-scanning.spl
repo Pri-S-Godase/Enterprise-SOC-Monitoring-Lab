@@ -1,0 +1,5 @@
+index=windows EventCode=3
+| stats count dc(dest_port) as unique_ports values(dest_port) as ports
+        by src_ip dest_ip
+| where unique_ports >= 10
+| sort - unique_ports

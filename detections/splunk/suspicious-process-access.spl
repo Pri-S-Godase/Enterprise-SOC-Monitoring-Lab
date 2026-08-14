@@ -1,0 +1,6 @@
+index=windows EventCode=10
+TargetImage="*\\lsass.exe"
+| stats count values(SourceImage) as source_processes
+        values(GrantedAccess) as granted_access
+        by host user TargetImage
+| sort - count

@@ -1,0 +1,20 @@
+title: SSH Brute Force - Repeated Failed Authentication
+id: 2f9b9f4d-0e58-4e5b-9d4a-9bba5f5d0001
+status: test
+description: Detects repeated SSH failed authentication events from the same source.
+author: Enterprise SOC Monitoring Lab
+date: 2026-08-15
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        message|contains: 'Failed password'
+    condition: selection
+falsepositives:
+    - Administrative password mistakes
+    - Authorized security testing
+level: medium
+tags:
+    - attack.credential_access
+    - attack.t1110

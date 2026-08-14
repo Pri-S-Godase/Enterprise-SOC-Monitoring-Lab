@@ -1,0 +1,21 @@
+title: Suspicious Access to LSASS
+id: 1b74a7c2-0a4f-4b7d-a2d1-9bba5f5d0004
+status: test
+description: Detects Sysmon Process Access events targeting lsass.exe.
+author: Enterprise SOC Monitoring Lab
+date: 2026-08-15
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 10
+        TargetImage|endswith: '\lsass.exe'
+    condition: selection
+falsepositives:
+    - Security software
+    - Endpoint management tools
+    - Authorized diagnostics
+level: high
+tags:
+    - attack.credential_access

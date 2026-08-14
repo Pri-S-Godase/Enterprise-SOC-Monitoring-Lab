@@ -1,0 +1,32 @@
+# Enterprise SOC Lab - Filebeat
+# Ubuntu endpoint / ELK server: 10.0.0.4
+
+filebeat.inputs:
+  - type: filestream
+    id: ubuntu-auth
+    enabled: true
+    paths:
+      - /var/log/auth.log
+    fields:
+      lab:
+        environment: soc-lab
+        host_role: ubuntu
+        log_type: auth
+    fields_under_root: true
+
+  - type: filestream
+    id: ubuntu-syslog
+    enabled: true
+    paths:
+      - /var/log/syslog
+    fields:
+      lab:
+        environment: soc-lab
+        host_role: ubuntu
+        log_type: syslog
+    fields_under_root: true
+
+output.logstash:
+  hosts: ["10.0.0.4:5044"]
+
+# Do not store production credentials in this repository.

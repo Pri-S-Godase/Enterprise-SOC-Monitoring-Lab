@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256,IMPHASH</HashAlgorithms>
+
+  <EventFiltering>
+
+    <!-- Process creation: high-value execution telemetry -->
+    <ProcessCreate onmatch="include">
+      <Image condition="end with">powershell.exe</Image>
+      <Image condition="end with">cmd.exe</Image>
+      <Image condition="end with">wscript.exe</Image>
+      <Image condition="end with">cscript.exe</Image>
+      <Image condition="end with">mshta.exe</Image>
+      <Image condition="end with">rundll32.exe</Image>
+      <Image condition="end with">regsvr32.exe</Image>
+      <Image condition="end with">certutil.exe</Image>
+      <Image condition="end with">wmic.exe</Image>
+      <Image condition="end with">bitsadmin.exe</Image>
+      <Image condition="end with">nc.exe</Image>
+    </ProcessCreate>
+
+    <!-- Network connections from selected high-interest processes -->
+    <NetworkConnect onmatch="include">
+      <Image condition="end with">powershell.exe</Image>
+      <Image condition="end with">cmd.exe</Image>
+      <Image condition="end with">rundll32.exe</Image>
+      <Image condition="end with">mshta.exe</Image>
+      <Image condition="end with">wscript.exe</Image>
+      <Image condition="end with">cscript.exe</Image>
+      <Image condition="end with">nc.exe</Image>
+    </NetworkConnect>
+
+    <!-- Targeted process-access telemetry -->
+    <ProcessAccess onmatch="include">
+      <TargetImage condition="end with">lsass.exe</TargetImage>
+    </ProcessAccess>
+
+    <!-- Registry persistence locations -->
+    <RegistryEvent onmatch="include">
+      <TargetObject condition="contains">\Run</TargetObject>
+      <TargetObject condition="contains">\RunOnce</TargetObject>
+      <TargetObject condition="contains">\Winlogon</TargetObject>
+    </RegistryEvent>
+
+    <!-- User-writable file locations -->
+    <FileCreate onmatch="include">
+      <TargetFilename condition="contains">\Temp\</TargetFilename>
+      <TargetFilename condition="contains">\Downloads\</TargetFilename>
+      <TargetFilename condition="contains">\AppData\</TargetFilename>
+    </FileCreate>
+
+    <!-- DNS telemetry -->
+    <DnsQuery onmatch="include">
+      <QueryName condition="end with">.com</QueryName>
+      <QueryName condition="end with">.net</QueryName>
+      <QueryName condition="end with">.org</QueryName>
+    </DnsQuery>
+
+  </EventFiltering>
+</Sysmon>

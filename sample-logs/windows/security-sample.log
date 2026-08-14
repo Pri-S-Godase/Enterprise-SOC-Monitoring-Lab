@@ -1,0 +1,6 @@
+# SYNTHETIC SAMPLE — NOT REAL TELEMETRY
+
+2026-08-15T10:01:01Z host=WIN-SOC-01 EventCode=4625 user=labuser src_ip=10.0.2.5 message="An account failed to log on"
+2026-08-15T10:01:05Z host=WIN-SOC-01 EventCode=4625 user=labuser src_ip=10.0.2.5 message="An account failed to log on"
+2026-08-15T10:01:10Z host=WIN-SOC-01 EventCode=4625 user=labuser src_ip=10.0.2.5 message="An account failed to log on"
+2026-08-15T10:01:20Z host=WIN-SOC-01 EventCode=4624 user=labuser src_ip=10.0.2.5 message="An account was successfully logged on"

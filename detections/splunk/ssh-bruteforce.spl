@@ -1,0 +1,4 @@
+index=linux "Failed password"
+| stats count as failed_attempts values(user) as users by src_ip dest_ip
+| where failed_attempts >= 5
+| sort - failed_attempts
